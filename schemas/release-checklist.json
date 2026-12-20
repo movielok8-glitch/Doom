@@ -1,0 +1,13 @@
+{
+  "title": "DOOM Release Checklist",
+  "critical_checks": [
+    "All narrated factual claims map to verified claim IDs",
+    "Sources and evidence locations are recorded",
+    "No critical rights or provenance issue remains",
+    "Narration and visuals match the approved storyboard",
+    "Audio is intelligible and synchronized",
+    "Export passes file-integrity and playback checks",
+    "Human reviewer approves final release"
+  ],
+  "release_status": ["PASS", "PASS_WITH_NOTES", "BLOCKED", "FAIL"]
+}
