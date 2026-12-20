@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DOOM Claim Ledger Entry",
+  "type": "object",
+  "required": ["claim_id", "claim_text", "claim_type", "source_ids", "verdict"],
+  "properties": {
+    "claim_id": {"type": "string"},
+    "claim_text": {"type": "string"},
+    "claim_type": {"enum": ["factual", "numerical", "causal", "quote", "attribution", "prediction", "opinion"]},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "evidence_location": {"type": "string"},
+    "verdict": {"enum": ["verified", "false", "misleading", "unsupported", "disputed", "outdated", "opinion", "pending"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "safer_wording": {"type": "string"}
+  },
+  "additionalProperties": true
+}
