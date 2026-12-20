@@ -1,0 +1,26 @@
+name: Validate DOOM skills
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f AGENTS.md
+          test -f docs/QUALITY_GATES.md
+          for skill in skills/*/SKILL.md; do
+            test -s "$skill"
+            grep -q '^# Skill:' "$skill"
+          done
+      - name: Check for accidentally committed env files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env.example$'; then
+            echo "Possible secret-bearing env file is tracked"
+            exit 1
+          fi
