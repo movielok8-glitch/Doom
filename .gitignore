@@ -1,0 +1,11 @@
+# Secrets and local runtime files
+.env
+.env.*
+!.env.example
+node_modules/
+.cache/
+.tmp/
+renders/
+assets/private/
+*.log
+.DS_Store
